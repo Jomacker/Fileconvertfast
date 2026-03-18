@@ -1,0 +1,208 @@
+<%- include('partials/header') %>
+
+<!-- ─── Tool Header ─────────────────────────────────────────── -->
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+          <div>
+            <h1 class="h4 fw-bold mb-1"><%= tool.h1 %></h1>
+            <p class="text-muted mb-0"><%= tool.description %></p>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="/" class="btn btn-outline-secondary rounded-pill px-4">
+              <i class="ti ti-home me-1"></i> Home
+            </a>
+            <a href="#convert" class="btn btn-primary rounded-pill px-4">
+              <i class="ti ti-transform me-1"></i> Convert Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<% if (result) { %>
+<div class="row mb-4" id="resultSection">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm border-start border-4 border-success">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-start">
+          <div class="result-icon bg-success-subtle rounded-circle flex-shrink-0">
+            <i class="ti ti-circle-check text-success"></i>
+          </div>
+          <div class="ms-3 flex-grow-1">
+            <h5 class="fw-bold text-success mb-1">Conversion Successful!</h5>
+            <p class="text-muted mb-3">
+              <strong><%= result.originalName %></strong> was converted using <strong><%= result.conversionLabel %></strong>
+              <span class="badge bg-light text-muted ms-2"><%= result.fileSize %> KB</span>
+            </p>
+            <a href="<%= result.downloadUrl %>" class="btn btn-success btn-lg rounded-pill px-4">
+              <i class="ti ti-download me-2"></i> Download Converted File
+            </a>
+            <a href="/<%= tool.slug %>#convert" class="btn btn-outline-secondary btn-lg rounded-pill px-4 ms-2">
+              <i class="ti ti-refresh me-2"></i> Convert Another
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<% } %>
+
+<% if (error) { %>
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm border-start border-4 border-danger">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center">
+          <div class="result-icon bg-danger-subtle rounded-circle flex-shrink-0">
+            <i class="ti ti-alert-triangle text-danger"></i>
+          </div>
+          <div class="ms-3">
+            <h5 class="fw-bold text-danger mb-1">Conversion Failed</h5>
+            <p class="text-muted mb-0"><%= error %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<% } %>
+
+<!-- ─── Converter + Sidebar ─────────────────────────────────── -->
+<div class="row" id="convert">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h5 class="card-title fw-bold mb-1">
+          <i class="ti ti-transform text-primary me-2"></i><%= tool.h1 %>
+        </h5>
+        <p class="text-muted mb-4"><%= tool.whenToUse %></p>
+
+        <form action="/convert" method="POST" enctype="multipart/form-data" id="converterForm">
+          <input type="hidden" name="conversionType" value="<%= tool.key %>">
+          <input type="hidden" name="toolSlug" value="<%= tool.slug %>">
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold"><i class="ti ti-upload me-1"></i> Upload File</label>
+            <div class="upload-area" id="uploadArea">
+              <input type="file" name="file" id="fileInput" class="upload-input" accept="<%= acceptedMimes || '' %>" required>
+              <div class="upload-content" id="uploadContent">
+                <div class="upload-icon"><i class="ti ti-cloud-upload"></i></div>
+                <h6 class="fw-bold mb-1">Drag & drop your file here</h6>
+                <p class="text-muted mb-2">or click to browse from your computer</p>
+                <span class="badge bg-light text-muted" id="acceptedTypes">Accepted: <%= acceptedExts %></span>
+              </div>
+              <div class="upload-preview d-none" id="uploadPreview">
+                <div class="preview-icon"><i class="ti ti-file-check text-success"></i></div>
+                <div class="preview-info">
+                  <h6 class="fw-bold mb-0" id="previewName">filename</h6>
+                  <small class="text-muted" id="previewSize">0 KB</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" id="removeFile">
+                  <i class="ti ti-x"></i> Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 w-100" id="convertBtn">
+            <span class="btn-text"><i class="ti ti-bolt me-2"></i> Convert Now</span>
+            <span class="btn-loading d-none">
+              <span class="spinner-border spinner-border-sm me-2" role="status"></span> Converting...
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ─── Explainer ───────────────────────────────────────── -->
+    <div class="card border-0 shadow-sm mt-4">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-2">About this converter</h2>
+        <p class="text-muted mb-0">
+          FileConvertFast is a free online file converter that helps you convert files online quickly.
+          Use this tool to <%= tool.h1.toLowerCase() %> with a simple upload and one-click conversion.
+        </p>
+      </div>
+    </div>
+
+    <!-- ─── Tool FAQs ───────────────────────────────────────── -->
+    <div class="card border-0 shadow-sm mt-4">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-3">FAQs</h2>
+        <div class="accordion" id="toolFaqAccordion">
+          <% tool.faqs.forEach((f, idx) => { %>
+            <div class="accordion-item">
+              <h3 class="accordion-header" id="toolFaqHeading-<%= idx %>">
+                <button class="accordion-button <%= idx === 0 ? '' : 'collapsed' %>" type="button" data-bs-toggle="collapse" data-bs-target="#toolFaq-<%= idx %>" aria-expanded="<%= idx === 0 ? 'true' : 'false' %>" aria-controls="toolFaq-<%= idx %>">
+                  <%= f.q %>
+                </button>
+              </h3>
+              <div id="toolFaq-<%= idx %>" class="accordion-collapse collapse <%= idx === 0 ? 'show' : '' %>" aria-labelledby="toolFaqHeading-<%= idx %>" data-bs-parent="#toolFaqAccordion">
+                <div class="accordion-body text-muted"><%= f.a %></div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4 mt-4 mt-lg-0">
+    <div class="ad-slot ad-slot--sidebar ad-slot--sticky mb-4" role="complementary" aria-label="Advertisement">
+      <div class="ad-slot__label">Ad placeholder</div>
+      <div class="ad-slot__inner">
+        <ins class="adsbygoogle"
+             style="display:block; width: 100%; height: 600px;"
+             data-ad-client="ca-pub-XXXXXXX"
+             data-ad-slot="XXXXXXX"
+             data-ad-format="auto"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    </div>
+
+    <!-- ─── Related tools ───────────────────────────────────── -->
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h6 fw-bold mb-3"><i class="ti ti-link me-2 text-primary"></i>Related converters</h2>
+        <div class="d-grid gap-2">
+          <% relatedTools.forEach(t => { %>
+            <a href="/<%= t.slug %>" class="btn btn-outline-secondary rounded-pill text-start">
+              <i class="ti ti-arrow-right me-2"></i><%= t.h1 %>
+            </a>
+          <% }) %>
+        </div>
+        <hr class="my-4">
+        <a href="/" class="btn btn-primary rounded-pill w-100">
+          <i class="ti ti-smart-home me-2"></i> Back to homepage
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      <% (tool.faqs || []).forEach((f, idx) => { %>
+      {
+        "@type": "Question",
+        "name": <%- JSON.stringify(f.q || '') %>,
+        "acceptedAnswer": { "@type": "Answer", "text": <%- JSON.stringify(f.a || '') %> }
+      }<%= idx < ((tool.faqs || []).length - 1) ? ',' : '' %>
+      <% }) %>
+    ]
+  }
+</script>
+
+<%- include('partials/footer') %>
+

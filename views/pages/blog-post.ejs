@@ -1,0 +1,57 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-9 col-xl-8">
+    <article class="card border-0 shadow-sm">
+      <% if (post.featured_image_url) { %>
+        <img src="<%= post.featured_image_url %>" alt="<%= post.title %>" class="card-img-top" style="max-height: 360px; object-fit: cover;">
+      <% } %>
+      <div class="card-body p-4 p-md-5">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+          <a href="/blog" class="btn btn-outline-secondary btn-sm rounded-pill">
+            <i class="ti ti-arrow-left me-1"></i> Back to Blog
+          </a>
+          <span class="text-muted small">
+            <i class="ti ti-calendar-time me-1"></i>
+            <%= post.published_at ? new Date(post.published_at).toLocaleString() : '' %>
+          </span>
+        </div>
+
+        <h1 class="h3 fw-bold mb-3"><%= post.title %></h1>
+
+        <% if (post.excerpt) { %>
+          <p class="lead text-muted"><%= post.excerpt %></p>
+        <% } %>
+
+        <% if ((post.categories && post.categories.length) || (post.tags && post.tags.length)) { %>
+          <div class="d-flex flex-wrap gap-2 mt-3 mb-4">
+            <% (post.categories || []).forEach(c => { %>
+              <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">
+                <i class="ti ti-tag me-1"></i> <%= c.name %>
+              </span>
+            <% }) %>
+            <% (post.tags || []).forEach(t => { %>
+              <span class="badge bg-secondary-subtle text-secondary rounded-pill px-3 py-2">
+                <i class="ti ti-hash me-1"></i> <%= t.name %>
+              </span>
+            <% }) %>
+          </div>
+        <% } %>
+
+        <div class="blog-content">
+          <%- post.content_html || '' %>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+
+<style>
+  /* minimal content styling for TinyMCE HTML */
+  .blog-content img, .blog-content video, .blog-content iframe { max-width: 100%; height: auto; }
+  .blog-content table { width: 100%; }
+  .blog-content a { color: var(--fc-primary); }
+</style>
+
+<%- include('../partials/footer') %>
+

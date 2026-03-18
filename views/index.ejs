@@ -1,0 +1,277 @@
+<%- include('partials/header') %>
+
+<!-- ─── Stats Row ─────────────────────────────────────────── -->
+<div class="row mb-4">
+  <div class="col-sm-6 col-lg-3 mb-3 mb-lg-0">
+    <div class="card stat-card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex align-items-center">
+          <div class="stat-icon bg-primary-subtle rounded-circle">
+            <i class="ti ti-photo text-primary"></i>
+          </div>
+          <div class="ms-3">
+            <h6 class="mb-0 text-muted fw-normal">Image</h6>
+            <h4 class="mb-0 fw-bold"><%= grouped.image.length %></h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3 mb-3 mb-lg-0">
+    <div class="card stat-card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex align-items-center">
+          <div class="stat-icon bg-success-subtle rounded-circle">
+            <i class="ti ti-file-text text-success"></i>
+          </div>
+          <div class="ms-3">
+            <h6 class="mb-0 text-muted fw-normal">Document</h6>
+            <h4 class="mb-0 fw-bold"><%= grouped.document.length %></h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3 mb-3 mb-lg-0">
+    <div class="card stat-card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex align-items-center">
+          <div class="stat-icon bg-warning-subtle rounded-circle">
+            <i class="ti ti-calculator text-warning"></i>
+          </div>
+          <div class="ms-3">
+            <h6 class="mb-0 text-muted fw-normal">Unit</h6>
+            <h4 class="mb-0 fw-bold"><%= grouped.unit.length %></h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card stat-card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex align-items-center">
+          <div class="stat-icon bg-info-subtle rounded-circle">
+            <i class="ti ti-shield-check text-info"></i>
+          </div>
+          <div class="ms-3">
+            <h6 class="mb-0 text-muted fw-normal">Max Upload</h6>
+            <h4 class="mb-0 fw-bold">10 MB</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<% if (result) { %>
+<!-- ─── Success Result ────────────────────────────────────── -->
+<div class="row mb-4" id="resultSection">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm border-start border-4 border-success">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-start">
+          <div class="result-icon bg-success-subtle rounded-circle flex-shrink-0">
+            <i class="ti ti-circle-check text-success"></i>
+          </div>
+          <div class="ms-3 flex-grow-1">
+            <h5 class="fw-bold text-success mb-1">Conversion Successful!</h5>
+            <p class="text-muted mb-3">
+              <strong><%= result.originalName %></strong> was converted using <strong><%= result.conversionLabel %></strong>
+              <span class="badge bg-light text-muted ms-2"><%= result.fileSize %> KB</span>
+            </p>
+            <a href="<%= result.downloadUrl %>" class="btn btn-success btn-lg rounded-pill px-4">
+              <i class="ti ti-download me-2"></i> Download Converted File
+            </a>
+            <a href="/converter" class="btn btn-outline-secondary btn-lg rounded-pill px-4 ms-2">
+              <i class="ti ti-refresh me-2"></i> Convert Another
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<% } %>
+
+<% if (error) { %>
+<!-- ─── Error Alert ───────────────────────────────────────── -->
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm border-start border-4 border-danger">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center">
+          <div class="result-icon bg-danger-subtle rounded-circle flex-shrink-0">
+            <i class="ti ti-alert-triangle text-danger"></i>
+          </div>
+          <div class="ms-3">
+            <h5 class="fw-bold text-danger mb-1">Conversion Failed</h5>
+            <p class="text-muted mb-0"><%= error %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<% } %>
+
+<!-- ─── Converter Card ────────────────────────────────────── -->
+<div class="row" id="converter">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h5 class="card-title fw-bold mb-1">
+          <i class="ti ti-transform text-primary me-2"></i>Convert Your Files
+        </h5>
+        <p class="text-muted mb-4">Upload a file, select conversion type, and click convert.</p>
+
+        <!-- Unit converter (shown/hidden by JS) -->
+        <div id="unitConverterPanel" class="d-none">
+          <div class="mb-3">
+            <label class="form-label fw-semibold"><i class="ti ti-calculator me-1"></i> Unit Conversion Type</label>
+            <select class="form-select form-select-lg" id="unitType">
+              <option value="" disabled selected>-- Select unit conversion --</option>
+              <% grouped.unit.forEach(c => { %>
+                <option value="<%= c.key %>" data-factor="<%= c.factor || '' %>" data-formula="<%= c.formula || '' %>"><%= c.label %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-5">
+              <label class="form-label fw-semibold">Input Value</label>
+              <input type="number" class="form-control form-control-lg" id="unitInput" placeholder="Enter value" step="any">
+            </div>
+            <div class="col-md-2 d-flex align-items-end justify-content-center pb-2">
+              <i class="ti ti-arrow-right text-primary" style="font-size:1.5rem"></i>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label fw-semibold">Result</label>
+              <input type="text" class="form-control form-control-lg" id="unitOutput" readonly placeholder="Result">
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg rounded-pill px-5 w-100" id="unitConvertBtn">
+            <i class="ti ti-bolt me-2"></i> Convert
+          </button>
+        </div>
+
+        <!-- File converter form (shown/hidden by JS) -->
+        <form action="/convert" method="POST" enctype="multipart/form-data" id="converterForm">
+          <div class="mb-4">
+            <label class="form-label fw-semibold">
+              <i class="ti ti-arrows-exchange me-1"></i> Conversion Type
+            </label>
+            <select class="form-select form-select-lg" name="conversionType" id="conversionType" required>
+              <option value="" disabled selected>-- Select conversion --</option>
+              <optgroup label="Image Converter">
+                <% grouped.image.forEach(c => { %>
+                  <option value="<%= c.key %>" data-mimes="<%= c.fromMime.join(',') %>" data-exts="<%= c.fromExt.join(',') %>"><%= c.label %></option>
+                <% }) %>
+              </optgroup>
+              <optgroup label="Document & Ebook">
+                <% grouped.document.forEach(c => { %>
+                  <option value="<%= c.key %>" data-mimes="<%= c.fromMime.join(',') %>" data-exts="<%= c.fromExt.join(',') %>"><%= c.label %></option>
+                <% }) %>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold"><i class="ti ti-upload me-1"></i> Upload File</label>
+            <div class="upload-area" id="uploadArea">
+              <input type="file" name="file" id="fileInput" class="upload-input" required>
+              <div class="upload-content" id="uploadContent">
+                <div class="upload-icon"><i class="ti ti-cloud-upload"></i></div>
+                <h6 class="fw-bold mb-1">Drag & drop your file here</h6>
+                <p class="text-muted mb-2">or click to browse from your computer</p>
+                <span class="badge bg-light text-muted" id="acceptedTypes">Select a conversion type first</span>
+              </div>
+              <div class="upload-preview d-none" id="uploadPreview">
+                <div class="preview-icon"><i class="ti ti-file-check text-success"></i></div>
+                <div class="preview-info">
+                  <h6 class="fw-bold mb-0" id="previewName">filename.jpg</h6>
+                  <small class="text-muted" id="previewSize">0 KB</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" id="removeFile">
+                  <i class="ti ti-x"></i> Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 w-100" id="convertBtn">
+            <span class="btn-text"><i class="ti ti-bolt me-2"></i> Convert Now</span>
+            <span class="btn-loading d-none">
+              <span class="spinner-border spinner-border-sm me-2" role="status"></span> Converting...
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Sidebar Info Panel ──────────────────────────────── -->
+  <div class="col-lg-4 mt-4 mt-lg-0">
+    <div class="ad-slot ad-slot--sidebar ad-slot--sticky mb-4" role="complementary" aria-label="Advertisement">
+      <div class="ad-slot__label">Ad placeholder</div>
+      <div class="ad-slot__inner">
+        <ins class="adsbygoogle"
+              style="display:block"
+              data-ad-client="ca-pub-2705360990021534"
+              data-ad-slot="6083703050"
+              data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+              <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2705360990021534"
+              crossorigin="anonymous"></script>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body p-4">
+        <h6 class="fw-bold mb-3"><i class="ti ti-list-check text-primary me-2"></i>Quick Stats</h6>
+        <div class="d-flex justify-content-between mb-2">
+          <span class="text-muted">Image Conversions</span>
+          <span class="badge bg-primary-subtle text-primary rounded-pill"><%= grouped.image.length %></span>
+        </div>
+        <div class="d-flex justify-content-between mb-2">
+          <span class="text-muted">Document Conversions</span>
+          <span class="badge bg-success-subtle text-success rounded-pill"><%= grouped.document.length %></span>
+        </div>
+        <div class="d-flex justify-content-between mb-2">
+          <span class="text-muted">Unit Conversions</span>
+          <span class="badge bg-warning-subtle text-warning rounded-pill"><%= grouped.unit.length %></span>
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between">
+          <span class="text-muted fw-bold">Total</span>
+          <span class="badge bg-dark rounded-pill"><%= grouped.image.length + grouped.document.length + grouped.unit.length %></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h6 class="fw-bold mb-3"><i class="ti ti-info-circle text-secondary me-2"></i>How It Works</h6>
+        <div class="step-list">
+          <div class="step-item d-flex mb-3">
+            <div class="step-num bg-primary text-white rounded-circle flex-shrink-0">1</div>
+            <div class="ms-3"><h6 class="fw-bold mb-0">Select Format</h6><small class="text-muted">Choose your conversion type</small></div>
+          </div>
+          <div class="step-item d-flex mb-3">
+            <div class="step-num bg-secondary text-white rounded-circle flex-shrink-0">2</div>
+            <div class="ms-3"><h6 class="fw-bold mb-0">Upload File</h6><small class="text-muted">Drag & drop or browse</small></div>
+          </div>
+          <div class="step-item d-flex mb-3">
+            <div class="step-num bg-success text-white rounded-circle flex-shrink-0">3</div>
+            <div class="ms-3"><h6 class="fw-bold mb-0">Convert</h6><small class="text-muted">Click the convert button</small></div>
+          </div>
+          <div class="step-item d-flex">
+            <div class="step-num bg-info text-white rounded-circle flex-shrink-0">4</div>
+            <div class="ms-3"><h6 class="fw-bold mb-0">Download</h6><small class="text-muted">Get your converted file</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

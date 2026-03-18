@@ -1,0 +1,94 @@
+<%- include('../partials/header') %>
+
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+          <h1 class="h4 fw-bold mb-1"><%= title %></h1>
+          <p class="text-muted mb-0">Manage your posts.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="/admin/posts/new" class="btn btn-primary rounded-pill">
+            <i class="ti ti-pencil me-1"></i> Add New
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <div class="col-12">
+    <div class="d-flex flex-wrap gap-2">
+      <a href="/admin/posts" class="btn btn-sm rounded-pill <%= active === 'all' ? 'btn-primary' : 'btn-outline-secondary' %>">All</a>
+      <a href="/admin/posts/drafts" class="btn btn-sm rounded-pill <%= active === 'drafts' ? 'btn-primary' : 'btn-outline-secondary' %>">Drafts</a>
+      <a href="/admin/posts/published" class="btn btn-sm rounded-pill <%= active === 'published' ? 'btn-primary' : 'btn-outline-secondary' %>">Published</a>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+              <tr>
+                <th class="ps-4">Title</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Published</th>
+                <th>Scheduled</th>
+                <th class="text-end pe-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!posts || posts.length === 0) { %>
+                <tr>
+                  <td colspan="6" class="p-4 text-muted">No posts yet.</td>
+                </tr>
+              <% } else { %>
+                <% posts.forEach(p => { %>
+                  <tr>
+                    <td class="ps-4">
+                      <div class="fw-semibold text-dark"><%= p.title %></div>
+                      <div class="small text-muted">/<%= p.slug %></div>
+                    </td>
+                    <td>
+                      <span class="badge rounded-pill
+                        <%= p.status === 'published' ? 'bg-success-subtle text-success' : '' %>
+                        <%= p.status === 'draft' ? 'bg-secondary-subtle text-secondary' : '' %>
+                        <%= p.status === 'scheduled' ? 'bg-warning-subtle text-warning' : '' %>
+                      ">
+                        <%= p.status %>
+                      </span>
+                    </td>
+                    <td class="text-muted small"><%= p.created_at ? new Date(p.created_at).toLocaleString() : '' %></td>
+                    <td class="text-muted small"><%= p.published_at ? new Date(p.published_at).toLocaleString() : '' %></td>
+                    <td class="text-muted small"><%= p.scheduled_at ? new Date(p.scheduled_at).toLocaleString() : '' %></td>
+                    <td class="text-end pe-4">
+                      <a href="/admin/posts/<%= p.id %>/edit" class="btn btn-sm btn-outline-primary rounded-pill me-1">
+                        <i class="ti ti-pencil"></i> Edit
+                      </a>
+                      <form action="/admin/posts/<%= p.id %>/delete" method="POST" class="d-inline"
+                        onsubmit="return confirm('Delete &quot;<%= p.title.replace(/'/g, '&#39;') %>&quot;? This cannot be undone.')">
+                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
+                          <i class="ti ti-trash"></i> Delete
+                        </button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+

@@ -1,0 +1,103 @@
+<%- include('../partials/page-header') %>
+
+      <!-- Breadcrumb -->
+      <nav class="page-breadcrumb">
+        <a href="/">Home</a>
+        <i class="ti ti-chevron-right"></i>
+        <span>Security &amp; Compliance</span>
+      </nav>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="page-card">
+            <div class="page-card-icon bg-danger-subtle">
+              <i class="ti ti-shield-lock text-danger"></i>
+            </div>
+            <h1 class="page-title">Security & Compliance</h1>
+            <p class="page-updated">Last updated: January 2025</p>
+
+            <div class="page-body">
+              <p>At ConvertFast, security is not an afterthought — it's built into every layer of our platform. We take the protection of your files and data seriously.</p>
+
+              <!-- Security highlights -->
+              <div class="row g-3 my-4">
+                <div class="col-md-6">
+                  <div class="security-card">
+                    <div class="security-icon bg-primary-subtle">
+                      <i class="ti ti-clock text-primary"></i>
+                    </div>
+                    <h6 class="fw-bold">Auto-Delete</h6>
+                    <p class="text-muted mb-0">All files are automatically deleted within 10 minutes after processing.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="security-card">
+                    <div class="security-icon bg-success-subtle">
+                      <i class="ti ti-file-check text-success"></i>
+                    </div>
+                    <h6 class="fw-bold">File Validation</h6>
+                    <p class="text-muted mb-0">All uploads are validated for type, size, and content to prevent malicious files.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="security-card">
+                    <div class="security-icon bg-warning-subtle">
+                      <i class="ti ti-lock text-warning"></i>
+                    </div>
+                    <h6 class="fw-bold">Sanitized Filenames</h6>
+                    <p class="text-muted mb-0">All filenames are sanitized to prevent path traversal and injection attacks.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="security-card">
+                    <div class="security-icon bg-info-subtle">
+                      <i class="ti ti-ban text-info"></i>
+                    </div>
+                    <h6 class="fw-bold">Blocked Executables</h6>
+                    <p class="text-muted mb-0">Executable files (.exe, .bat, .sh, .php, etc.) are strictly blocked from upload.</p>
+                  </div>
+                </div>
+              </div>
+
+              <h5>File Processing Security</h5>
+              <p>When you upload a file to ConvertFast, here's what happens:</p>
+              <ul>
+                <li><strong>MIME Type Validation:</strong> We verify the file's MIME type matches supported formats. We do not rely on client-side validation alone.</li>
+                <li><strong>File Size Enforcement:</strong> Files exceeding the 10MB limit are rejected before processing.</li>
+                <li><strong>Filename Sanitization:</strong> All filenames are stripped of dangerous characters, path components, and null bytes to prevent security exploits.</li>
+                <li><strong>Isolated Processing:</strong> Each file conversion is processed independently. Files from different users are never mixed or accessible to others.</li>
+                <li><strong>Automatic Cleanup:</strong> A scheduled cleanup process runs every 5 minutes to remove all temporary files that exceed the retention period.</li>
+              </ul>
+
+              <h5>Data Privacy</h5>
+              <ul>
+                <li>We do <strong>not</strong> read, analyze, or store your file contents beyond what is necessary for conversion.</li>
+                <li>We do <strong>not</strong> share your files with any third parties.</li>
+                <li>We do <strong>not</strong> require any personal information or user accounts.</li>
+                <li>No file metadata or content is logged by our systems.</li>
+              </ul>
+
+              <h5>Infrastructure Security</h5>
+              <ul>
+                <li><strong>Server-side processing:</strong> All conversions happen on our servers — no files are processed in the browser.</li>
+                <li><strong>Input validation:</strong> All user inputs, including file data and form fields, are validated and sanitized.</li>
+                <li><strong>Error handling:</strong> All operations include comprehensive error handling to prevent information leakage.</li>
+                <li><strong>Dependency management:</strong> We regularly review and update our dependencies to address known vulnerabilities.</li>
+              </ul>
+
+              <h5>System Status</h5>
+              <p>You can monitor the real-time status of ConvertFast, including uptime history and any ongoing incidents, on our public status page:</p>
+              <a href="https://convertfast-status.instatus.com/" target="_blank" rel="noopener" class="btn btn-outline-primary rounded-pill px-4">
+                <i class="ti ti-activity me-2"></i> View System Status
+              </a>
+
+              <h5 class="mt-4">Reporting Security Issues</h5>
+              <p>If you discover a security vulnerability or have concerns about our security practices, please contact us immediately at:</p>
+              <p><a href="mailto:email@fileconvertfast.com"><i class="ti ti-mail me-1"></i> email@fileconvertfast.com</a></p>
+              <p>We take all security reports seriously and will respond promptly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+<%- include('../partials/page-footer') %>

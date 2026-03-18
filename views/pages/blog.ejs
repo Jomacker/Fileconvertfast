@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+
+<div class="row">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body p-4 p-md-5">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+          <h1 class="h3 fw-bold mb-0">Blog</h1>
+          <span class="badge bg-info-subtle text-info rounded-pill px-3 py-2">
+            <i class="ti ti-news me-1"></i> Updates & guides
+          </span>
+        </div>
+        <p class="text-muted mb-0">News, tutorials, and product updates from ConvertFast.</p>
+      </div>
+    </div>
+
+    <% const list = (typeof posts !== 'undefined' && posts) ? posts : []; %>
+    <% if (list.length === 0) { %>
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+          <div class="d-flex align-items-center gap-2">
+            <i class="ti ti-info-circle text-primary"></i>
+            <div class="text-muted">No published posts yet. Publish one from the admin dashboard to see it here.</div>
+          </div>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="row g-4">
+        <% list.forEach(p => { %>
+          <div class="col-12 col-md-6 col-xl-4">
+            <article class="card border-0 shadow-sm h-100">
+              <% if (p.featured_image_url) { %>
+                <img src="<%= p.featured_image_url %>" class="card-img-top" alt="<%= p.title %>" style="height: 180px; object-fit: cover;">
+              <% } %>
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span class="text-muted small">
+                    <i class="ti ti-calendar-time me-1"></i>
+                    <%= p.published_at ? new Date(p.published_at).toLocaleDateString() : '' %>
+                  </span>
+                </div>
+                <h2 class="h5 fw-bold mb-2"><%= p.title %></h2>
+                <p class="text-muted mb-3">
+                  <%= (p.excerpt && p.excerpt.trim()) ? p.excerpt : 'Read the full post for details.' %>
+                </p>
+                <a href="/blog/<%= p.slug %>" class="btn btn-outline-secondary btn-sm rounded-pill">
+                  Read more
+                </a>
+              </div>
+            </article>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+

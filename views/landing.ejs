@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConvertFast - Fast & Free Online File Converter</title>
+  <link rel="icon" type="image/png" href="/images/logo-clean.png">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+  <link href="/css/landing.css" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2705360990021534"
+     crossorigin="anonymous"></script>
+</head>
+<body class="landing-page">
+
+  <!-- ─── Navbar ──────────────────────────────────────────────── -->
+  <nav class="landing-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="/" class="nav-brand">
+          <img src="/images/logo-clean.png" alt="ConvertFast" class="nav-brand-logo">
+        </a>
+        <div class="nav-links d-none d-md-flex">
+          <a href="#converters">Converters</a>
+          <a href="/blog">Blog</a>
+          <a href="#seo-content">About</a>
+          <a href="#faqs">FAQs</a>
+        </div>
+        <a href="/converter" class="btn btn-primary btn-sm rounded-pill px-4">
+          Open Converter <i class="ti ti-arrow-right ms-1"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── Hero Section ────────────────────────────────────────── -->
+  <section class="hero-section">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="container">
+      <div class="row align-items-center min-vh-hero">
+        <div class="col-lg-6 hero-content">
+          <div class="hero-badge mb-3">
+            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">
+              <i class="ti ti-bolt me-1"></i> Fast &amp; Secure Conversions
+            </span>
+          </div>
+          <h1 class="hero-title">Free Online File Converter</h1>
+          <p class="hero-subtitle">
+            Convert images and documents instantly with FileConvertFast. Upload your file, choose a format, and download your result in seconds—no installation required.
+          </p>
+          <div class="hero-actions">
+            <a href="#converters" class="btn btn-primary btn-lg rounded-pill px-5 me-3">
+              <i class="ti ti-transform me-2"></i> Start Converting
+            </a>
+            <a href="#seo-content" class="btn btn-outline-dark btn-lg rounded-pill px-4">
+              <i class="ti ti-info-circle me-2"></i> Learn More
+            </a>
+          </div>
+          <div class="hero-trust mt-4">
+            <div class="trust-items">
+              <div class="trust-item">
+                <i class="ti ti-shield-check text-success"></i>
+                <span>100% Secure</span>
+              </div>
+              <div class="trust-item">
+                <i class="ti ti-clock text-info"></i>
+                <span>Auto-delete files</span>
+              </div>
+              <div class="trust-item">
+                <i class="ti ti-device-desktop text-warning"></i>
+                <span>Works on any device</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-block">
+          <div class="hero-visual">
+            <div class="visual-card card-source">
+              <div class="visual-card-icon bg-danger-subtle">
+                <i class="ti ti-photo text-danger"></i>
+              </div>
+              <div class="visual-card-info">
+                <span class="fw-bold">photo.jpg</span>
+                <small class="text-muted">2.4 MB · JPEG Image</small>
+              </div>
+            </div>
+            <div class="visual-arrow">
+              <div class="arrow-line"></div>
+              <div class="arrow-circle">
+                <i class="ti ti-bolt text-white"></i>
+              </div>
+              <div class="arrow-line"></div>
+            </div>
+            <div class="visual-card card-output">
+              <div class="visual-card-icon bg-success-subtle">
+                <i class="ti ti-file-check text-success"></i>
+              </div>
+              <div class="visual-card-info">
+                <span class="fw-bold">photo.png</span>
+                <small class="text-muted">3.1 MB · PNG Image</small>
+              </div>
+              <div class="visual-check">
+                <i class="ti ti-circle-check-filled text-success"></i>
+              </div>
+            </div>
+            <!-- Floating format badges -->
+            <div class="floating-badge badge-1">JPG</div>
+            <div class="floating-badge badge-2">PNG</div>
+            <div class="floating-badge badge-3">WEBP</div>
+            <div class="floating-badge badge-4">PDF</div>
+            <div class="floating-badge badge-5">CSV</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Converters Section ─────────────────────────────────── -->
+  <section class="py-5" id="converters">
+    <div class="container">
+      <div class="section-header text-center mb-4">
+        <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 mb-3">Converters</span>
+        <h2 class="section-title">Convert Files Online</h2>
+        <p class="section-subtitle">Choose a tool below to start converting—fast, secure, and free.</p>
+      </div>
+
+      <%
+        const tg = (typeof toolsGrouped !== 'undefined' && toolsGrouped) ? toolsGrouped : { image: [], document: [], unit: [] };
+        const catIcons = { image: 'ti-photo', document: 'ti-file-text', unit: 'ti-calculator' };
+        const catColors = { image: 'primary', document: 'success', unit: 'warning' };
+        const catLabels = { image: 'Image', document: 'Document', unit: 'Unit' };
+        const categories = ['image','document','unit'];
+      %>
+
+      <!-- Category Tabs -->
+      <ul class="nav nav-pills justify-content-center mb-4 gap-2 flex-wrap" id="converterTabs" role="tablist">
+        <% categories.forEach((cat, i) => { %>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-4 py-2 fw-semibold <%= i === 0 ? 'active' : '' %>"
+              id="tab-<%= cat %>"
+              data-bs-toggle="tab"
+              data-bs-target="#panel-<%= cat %>"
+              type="button" role="tab"
+              aria-controls="panel-<%= cat %>"
+              aria-selected="<%= i === 0 ? 'true' : 'false' %>">
+              <i class="ti <%= catIcons[cat] %> me-1"></i>
+              <%= catLabels[cat] %>
+              <span class="badge bg-<%= catColors[cat] %>-subtle text-<%= catColors[cat] %> rounded-pill ms-1" style="font-size:.75em;">
+                <%= (tg[cat] || []).length %>
+              </span>
+            </button>
+          </li>
+        <% }) %>
+      </ul>
+
+      <!-- Tab panels -->
+      <div class="tab-content" id="converterTabContent">
+        <% categories.forEach((cat, i) => { %>
+          <div class="tab-pane fade <%= i === 0 ? 'show active' : '' %>"
+            id="panel-<%= cat %>"
+            role="tabpanel"
+            aria-labelledby="tab-<%= cat %>">
+
+            <div class="converter-scroll-wrap">
+              <div class="row g-3">
+                <% (tg[cat] || []).forEach(t => { %>
+                  <div class="col-sm-6 col-lg-4">
+                    <div class="feature-card converter-tool-card h-100">
+                      <div class="d-flex align-items-start gap-3">
+                        <div class="feature-icon feature-icon-sm bg-<%= catColors[cat] %>-subtle flex-shrink-0">
+                          <i class="ti <%= catIcons[cat] %> text-<%= catColors[cat] %>"></i>
+                        </div>
+                        <div class="flex-grow-1 min-w-0">
+                          <h6 class="fw-bold mb-1 text-truncate"><%= t.h1 %></h6>
+                          <p class="text-muted small mb-2 converter-desc"><%= t.description %></p>
+                          <a href="/<%= t.slug %>" class="btn btn-<%= catColors[cat] %> btn-sm rounded-pill px-3">
+                            <%= cat === 'unit' ? 'Convert' : 'Convert' %> <i class="ti ti-arrow-right ms-1"></i>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                <% }) %>
+              </div>
+            </div>
+
+          </div>
+        <% }) %>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SEO Content Section ────────────────────────────────── -->
+  <section class="py-5 bg-white" id="seo-content">
+    <div class="container">
+      <div class="section-header text-center mb-4">
+        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3">Free Online File Converter</span>
+        <h2 class="section-title">What is an online file converter?</h2>
+        <p class="section-subtitle">Why people use a fast file converter to convert files online.</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-lg-5">
+              <p class="text-muted mb-3">
+                A <strong>free online file converter</strong> is a web tool that helps you <strong>convert files online</strong> without installing software.
+                It’s perfect when you need a <strong>fast file converter</strong> for everyday tasks like converting images and documents in your browser.
+              </p>
+              <p class="text-muted mb-3">
+                FileConvertFast includes an <strong>image converter</strong> and document/data tools so you can do things like
+                <strong>convert JPG to PNG online</strong>, <strong>convert WEBP to PNG</strong>, or optimize images with WEBP for faster loading pages.
+              </p>
+              <p class="text-muted mb-0">
+                Pick a converter above, upload your file, and download your result in seconds. It’s simple, secure, and works on desktop and mobile.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Ad Placeholder (above features) ─────────────────────── -->
+  <section class="py-4">
+    <div class="container">
+      <div class="ad-slot ad-slot--leaderboard" role="complementary" aria-label="Advertisement">
+        <div class="ad-slot__label">Ad placeholder</div>
+        <div class="ad-slot__inner">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-2705360990021534"
+               data-ad-slot="4015577951"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>
+               (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Features Section ────────────────────────────────────── -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3">Features</span>
+        <h2 class="section-title">Why Choose ConvertFast?</h2>
+        <p class="section-subtitle">Everything you need for fast, secure, and hassle-free file conversions.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon bg-primary-subtle">
+              <i class="ti ti-bolt text-primary"></i>
+            </div>
+            <h5 class="fw-bold">Lightning Fast</h5>
+            <p class="text-muted mb-0">Convert files in seconds with our optimized server-side processing. No waiting, no queues.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon bg-success-subtle">
+              <i class="ti ti-shield-lock text-success"></i>
+            </div>
+            <h5 class="fw-bold">Secure & Private</h5>
+            <p class="text-muted mb-0">Your files are automatically deleted after 10 minutes. We never store or share your data.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon bg-info-subtle">
+              <i class="ti ti-cloud-upload text-info"></i>
+            </div>
+            <h5 class="fw-bold">Drag & Drop</h5>
+            <p class="text-muted mb-0">Simply drag your file into the upload area or browse from your device. It's that easy.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon bg-warning-subtle">
+              <i class="ti ti-device-mobile text-warning"></i>
+            </div>
+            <h5 class="fw-bold">Mobile Friendly</h5>
+            <p class="text-muted mb-0">Fully responsive design that works beautifully on phones, tablets, and desktops.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon bg-danger-subtle">
+              <i class="ti ti-user-off text-danger"></i>
+            </div>
+            <h5 class="fw-bold">No Sign-up Required</h5>
+            <p class="text-muted mb-0">Start converting immediately. No accounts, no emails, no subscriptions needed.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon bg-secondary-subtle">
+              <i class="ti ti-sparkles text-secondary"></i>
+            </div>
+            <h5 class="fw-bold">High Quality</h5>
+            <p class="text-muted mb-0">Powered by Sharp for images and PDFKit for documents, ensuring professional-grade output.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Supported Formats Section ───────────────────────────── -->
+  <section class="formats-section" id="formats">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 mb-3">Formats</span>
+        <h2 class="section-title">Supported Conversions</h2>
+        <p class="section-subtitle">We support a wide range of image and document conversions.</p>
+      </div>
+      <div class="row g-4">
+        <!-- Image conversions -->
+        <div class="col-12">
+          <h6 class="text-uppercase text-muted fw-bold mb-3 ps-1">
+            <i class="ti ti-photo me-2"></i>Image Conversions
+          </h6>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/converter" class="format-card-link">
+            <div class="format-card">
+              <div class="format-from">JPG</div>
+              <i class="ti ti-arrow-right format-arrow"></i>
+              <div class="format-to">PNG</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/converter" class="format-card-link">
+            <div class="format-card">
+              <div class="format-from">PNG</div>
+              <i class="ti ti-arrow-right format-arrow"></i>
+              <div class="format-to">JPG</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/converter" class="format-card-link">
+            <div class="format-card">
+              <div class="format-from">PNG</div>
+              <i class="ti ti-arrow-right format-arrow"></i>
+              <div class="format-to">WEBP</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/converter" class="format-card-link">
+            <div class="format-card">
+              <div class="format-from">WEBP</div>
+              <i class="ti ti-arrow-right format-arrow"></i>
+              <div class="format-to">PNG</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/converter" class="format-card-link">
+            <div class="format-card">
+              <div class="format-from">JPG</div>
+              <i class="ti ti-arrow-right format-arrow"></i>
+              <div class="format-to">WEBP</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/converter" class="format-card-link">
+            <div class="format-card">
+              <div class="format-from">WEBP</div>
+              <i class="ti ti-arrow-right format-arrow"></i>
+              <div class="format-to">JPG</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Document conversions -->
+        <div class="col-12 mt-4">
+          <h6 class="text-uppercase text-muted fw-bold mb-3 ps-1">
+            <i class="ti ti-file-text me-2"></i>Document Conversions
+          </h6>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/converter" class="format-card-link">
+            <div class="format-card format-card-doc">
+              <div class="format-from">TXT</div>
+              <i class="ti ti-arrow-right format-arrow"></i>
+              <div class="format-to">PDF</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/converter" class="format-card-link">
+            <div class="format-card format-card-doc">
+              <div class="format-from">JSON</div>
+              <i class="ti ti-arrow-right format-arrow"></i>
+              <div class="format-to">TXT</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="/converter" class="format-card-link">
+            <div class="format-card format-card-doc">
+              <div class="format-from">CSV</div>
+              <i class="ti ti-arrow-right format-arrow"></i>
+              <div class="format-to">JSON</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── How It Works Section ────────────────────────────────── -->
+  <section class="steps-section" id="how-it-works">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <span class="badge bg-info-subtle text-info rounded-pill px-3 py-2 mb-3">Simple Process</span>
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Convert any supported file in just 3 easy steps.</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+          <div class="step-card text-center">
+            <div class="step-number">1</div>
+            <div class="step-icon-lg">
+              <i class="ti ti-arrows-exchange"></i>
+            </div>
+            <h5 class="fw-bold mt-3">Choose Format</h5>
+            <p class="text-muted">Select your desired conversion type from the dropdown — image or document.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step-card text-center">
+            <div class="step-number">2</div>
+            <div class="step-icon-lg">
+              <i class="ti ti-cloud-upload"></i>
+            </div>
+            <h5 class="fw-bold mt-3">Upload File</h5>
+            <p class="text-muted">Drag and drop your file or click to browse. Max size 10MB per file.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step-card text-center">
+            <div class="step-number">3</div>
+            <div class="step-icon-lg">
+              <i class="ti ti-download"></i>
+            </div>
+            <h5 class="fw-bold mt-3">Download</h5>
+            <p class="text-muted">Click convert and download your new file instantly. It's that simple!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Ad Placeholder (before CTA) ─────────────────────────── -->
+  <section class="py-4">
+    <div class="container">
+      <div class="ad-slot ad-slot--incontent" role="complementary" aria-label="Advertisement">
+        <div class="ad-slot__label">Ad placeholder</div>
+        <div class="ad-slot__inner">
+          <ins class="adsbygoogle"
+              style="display:block"
+              data-ad-client="ca-pub-2705360990021534"
+              data-ad-slot="4015577951"
+              data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+          <script>
+               (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FAQs Section (SEO) ─────────────────────────────────── -->
+  <section class="py-5" id="faqs">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <span class="badge bg-secondary-subtle text-secondary rounded-pill px-3 py-2 mb-3">FAQs</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Answers about using a free online file converter.</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="accordion shadow-sm" id="faqAccordion" style="border-radius: 14px; overflow: hidden;">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq1Heading">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  What is an online file converter?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  An online file converter is a web-based tool that lets you change files from one format to another directly in your browser—no downloads or installation required.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq2Heading">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  How do I convert files online?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Choose a converter, upload your file, and click Convert. After processing, download your converted file instantly.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq3Heading">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  Is it safe to convert files online?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Trusted converters process files automatically and delete them after conversion. Always use secure, reputable tools and avoid uploading sensitive files to unknown sites.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq4Heading">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  Do I need to install software to convert files?
+                </button>
+              </h2>
+              <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  No. A free online file converter works directly in your browser on desktop and mobile devices.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq5Heading">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                  What file formats can be converted?
+                </button>
+              </h2>
+              <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faq5Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  FileConvertFast supports popular tools like JPG to PNG, PNG to WEBP, WEBP to PNG, TXT to PDF, CSV to JSON, and JSON to TXT—see the converters list above.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq6Heading">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                  How long does file conversion take?
+                </button>
+              </h2>
+              <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faq6Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Most conversions take only a few seconds. The exact time depends on file size and your internet speed.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq7Heading">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                  Can I convert files on mobile devices?
+                </button>
+              </h2>
+              <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faq7Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Yes. FileConvertFast works in modern mobile browsers, so you can convert files from your phone or tablet.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA Section ─────────────────────────────────────────── -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h2 class="fw-bold text-white mb-2">Ready to Convert Your Files?</h2>
+            <p class="text-white-50 mb-lg-0">No sign-up, no limits, no hassle. Just fast, free file conversions.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="/converter" class="btn btn-light btn-lg rounded-pill px-5">
+              <i class="ti ti-transform me-2"></i> Open Converter
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ──────────────────────────────────────────────── -->
+  <%- include('partials/mega-footer') %>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is an online file converter?",
+          "acceptedAnswer": { "@type": "Answer", "text": "An online file converter is a web-based tool that lets you change files from one format to another directly in your browser—no downloads or installation required." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert files online?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Choose a converter, upload your file, and click Convert. After processing, download your converted file instantly." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to convert files online?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Trusted converters process files automatically and delete them after conversion. Always use secure, reputable tools and avoid uploading sensitive files to unknown sites." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to install software to convert files?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. A free online file converter works directly in your browser on desktop and mobile devices." }
+        },
+        {
+          "@type": "Question",
+          "name": "What file formats can be converted?",
+          "acceptedAnswer": { "@type": "Answer", "text": "FileConvertFast supports popular tools like JPG to PNG, PNG to WEBP, WEBP to PNG, TXT to PDF, CSV to JSON, and JSON to TXT—see the converters list above." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does file conversion take?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most conversions take only a few seconds. The exact time depends on file size and your internet speed." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert files on mobile devices?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. FileConvertFast works in modern mobile browsers, so you can convert files from your phone or tablet." }
+        }
+      ]
+    }
+  </script>
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Navbar background on scroll
+    const nav = document.querySelector('.landing-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>
